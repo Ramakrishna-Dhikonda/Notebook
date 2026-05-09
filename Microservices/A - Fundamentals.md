@@ -1,6 +1,6 @@
 # Monolithic Applications
 
-Before Microservices was introduced, applications were built using traditional monolithic architectures where all the components of a application are tightly coupled and built as a single unit. Components such as the UI, business logic, and database handling are closely integrated, and the application is deployed as one package. However, this approach has some drawbacks: you cannot scale an individual component — you must scale and redeploy the entire application.
+Before Microservices was introduced, applications were built using **Traditional Monolithic Architectures** where all the components of a application are tightly coupled and built as a single unit. Components such as the UI, business logic, and database handling are closely integrated, and the application is deployed as one package. However, this approach has some drawbacks: you cannot scale an individual component — you must scale and redeploy the entire application.
 
 # Microservices
 

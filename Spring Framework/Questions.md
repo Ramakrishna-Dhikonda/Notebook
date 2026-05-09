@@ -1,9 +1,9 @@
 
 ## What is Spring framework?
 
-Spring is a light weight, loosely couples, integrated framework used for developing web applications. Spring helps in reducing the complexity of developing Enterprise level application. Spring is also called as ‘**Framework of Frameworks**’ because it provides support for multiple other frameworks such as **Hibernate**, **Struts**, **EJB**, etc...,
+In earlier days of Java development, enterprise applications were commonly built using EJB and Struts technologies. This often made development slow, complex, and tightly coupled, as developers had to write a lot of boilerplate code even for simple features. The **Spring Framework** was introduced to address these challenges.
 
-Spring architecture follows a principle of Modularity that contains multiple modules. This Modular architecture allows the developers to select only the required modules according to their needs and leave the rest. This makes our application lightweight and focused. _(Example: if we want to only use the Spring Web module, we don't have to add a Data access module to our project)._ 
+The Spring framework is built on two core principles: **Inversion of Control (IoC)** and **Dependency Injection (DI)**. These concepts help Spring manage the lifecycle of its beans and automatically inject the required dependencies during runtime, allowing developers to build loosely coupled applications.
 
 ## What are features of Spring framework?
 
@@ -15,6 +15,7 @@ The features of spring framework are...
 5. Transaction management
 
 ## What are spring Beans?
+
 According to the official documentation in spring.io,
 > In Spring, the objects that form the backbone of your application and that are managed by the Spring IoC container are called beans. A bean is an object that is instantiated, assembled, and managed by a **Spring IoC container**. Otherwise, a bean is simply one of many objects in your application.
 

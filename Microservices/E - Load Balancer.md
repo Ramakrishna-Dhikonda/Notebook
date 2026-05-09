@@ -1,5 +1,5 @@
 # Introduction
-In a microservices architecture, where each service may have multiple instances running concurrently, load balancing is crucial to achieving optimal performance, and fair usage between all the instances. ==**Load Balancing** is a technique or mechanism for distributing incoming traffic across multiple instances of a service in distributed architecture to ensure that no single service is overwhelmed==.
+In a microservices architecture, where each service may have multiple instances running concurrently, load balancing is crucial to achieving optimal performance, and fair usage between all the instances. ==It is a technique or mechanism for distributing incoming traffic across multiple instances of a service in distributed architecture to ensure that no single service is overwhelmed==.
 
 **Key Concepts:**
 - **Service Instances**: Microservices typically run on multiple instances to handle varying loads and provide redundancy. These instances could be spread across multiple servers, data centers, or even regions.
