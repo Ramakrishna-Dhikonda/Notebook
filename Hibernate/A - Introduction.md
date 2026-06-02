@@ -19,7 +19,13 @@ Whereas we have some problems here because **JPA** is just a specification, mean
 
 ## Hibernate Life Cycle
 
-The Hibernate life cycle consists of four main states: _Transient, Persistent, Detached_, and _Removed_. Each of these states represents a specific state of an object in the Hibernate framework.
+The Hibernate life cycle consists of four main states: 
+- **Transient**
+- **Persistent**
+- **Detached**
+- **Removed**
+
+Each of these states represents a specific state of an object in the Hibernate framework.
 
 **Transient State -** When an object is created using the "`new`" keyword, it is in the transient state. The object is not associated with any Hibernate session, and no database operations are performed on it. The object is simply a Plain Old Java Object (POJO) that is not yet persisted in the database.
 

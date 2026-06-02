@@ -1,7 +1,4 @@
 
-# Garbage Collector 
-
-
 Garbage collection in Java is the process using which Java programs perform automatic memory management. When Java programs running on the JVM, objects are created on the heap, which is a portion of memory dedicated to the program. Eventually, some objects will no longer be needed. The garbage collector finds these unused objects and deletes them to free up memory. The programmer does not need to mark objects to be deleted explicitly. 
 
 The garbage collector scans at the dynamic memory areas for objects that are referenced and unreferenced. Unreferenced objects are identified and marked as ready for garbage collection. Marked objects are deleted and memory is compacted by moving the referenced objects together forming a contagious block on Heap.  This make it easier to allocate memory to new objects.
@@ -57,7 +54,6 @@ Three clever tricks make this possible:
 	- Old Generation — long-lived objects → cleaned less often
 
 This means ZGC doesn't waste time checking old, stable objects over and over. It focuses energy where the garbage actually is.
-
 
 Before Generational ZGC, every cleanup cycle had to scan the entire heap — young objects AND old objects together.
 

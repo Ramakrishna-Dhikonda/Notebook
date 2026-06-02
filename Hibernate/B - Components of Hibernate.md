@@ -32,8 +32,6 @@ The SessionFactory is an interface in hibernate that is responsible for creating
 Creating a SessionFactory is a resource-intensive operation. It involves parsing configuration files, setting up connection pools, and other initialization steps. Frequent creation of new SessionFactory instances can lead to unnecessary resource consumption, such as increased memory usage and CPU cycles.
 
 SessionFactory holds second-level cache (optional) of data.
-
-
 ### Session
 
 Session object holds first level of cache (mandatory).

@@ -1,7 +1,7 @@
 
 # Introduction
 
-SOLID principles are five design guidelines for object-oriented software development that make code more maintainable, flexible, and scalable.
+SOLID principles are a set of guidelines used for developing Object-oriented software that make code more readable and scalable.
 
 - **S – Single Responsibility Principle (SRP):** A class should do one thing only. For example, imagine you have a UserService class that handles user data, saves it to DB, and also sends emails. This is bad because now the class has multiple responsibilities. Instead, you split it into UserService (business logic), UserRepository (DB operations), and EmailService (sending emails). Now if email logic changes, you don’t touch user logic. This makes the code cleaner and easier to maintain.
 - **O – Open/Closed Principle (OCP):** This means a class should be open for extension but closed for modification. You should be able to add new behavior without changing existing code. For example, suppose you have a payment system. Instead of writing if-else for CreditCard, UPI, PayPal inside one class, you create a Payment interface and different implementations like CreditCardPayment, UPIPayment. If a new payment method comes, you just add a new class instead of modifying existing logic. This avoids breaking already tested code.

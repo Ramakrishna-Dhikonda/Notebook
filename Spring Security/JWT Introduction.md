@@ -1,14 +1,15 @@
 
 JWT (JSON Web Token) is used in Spring Boot for authentication in a **stateless way**, meaning the server does not store any session. Instead, once the user logs in successfully, the server generates a token and sends it to the client, and the client sends that token with every subsequent requests.
 
-A JWT is just a **string**, but it is structured into three parts: 
-- header
-- payload
-- signature. 
- 
-The header contains metadata like the algorithm used, the payload contains user-related information like username, roles, and expiry, and the signature is the most important part—it ensures the token has not been tampered with. The token is created by encoding the header and payload and then signing them using a **secret key**. This key is not the token itself; it is something the server keeps privately and uses to generate and validate tokens.
+A JWT is just a **string**, but it has three parts: 
+- **Header :** The **header** contains metadata like the algorithm used.
+- **Payload :** The **payload** contains user-related information like username, roles, and expiry.
+- **Signature :** The **signature** is the most important part—it ensures the token has not been tampered with.
+
+ The token is created by encoding the **header** and **payload** and then signing them using a **secret key**. This key is not the token itself; it is something the server keeps privately and uses to generate and validate tokens.
 
 **Sample JWT token**
+
 ```
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.
 eyJzdWIiOiJkZXYiLCJyb2xlIjoiVVNFUiIsImV4cCI6MTcxMDAwMDAwMH0.

@@ -8,12 +8,16 @@ The core advantage of exception handling is **to maintain the normal flow of th
 
 Suppose there are 10 statements in a Java program and an exception occurs at statement 5; the rest of the code will not be executed, i.e., statements 6 to 10 will not be executed. However, when we perform exception handling, the rest of the statements will be executed. That is why we use exception handling in Java.
 
-The `{Java}java.lang.Throwable` class is the root class of Java Exception hierarchy inherited by two subclasses: Exception and Error. There are mainly two types of exceptions: checked and unchecked. An error is considered as the unchecked exception. However, according to Oracle, there are three types of exceptions namely:
+The `{Java} java.lang.Throwable` class is the root class of Java Exception hierarchy inherited by two subclasses: Exception and Error. There are mainly two types of exceptions: checked and unchecked. An error is considered as the unchecked exception. However, according to Oracle, there are three types of exceptions namely:
 
 1.     Checked Exceptions
 2.     Unchecked Exceptions
 3.     Error
 
+```
+Checked Exceptions → checked at compile time
+Unchecked Exceptions → occur at runtime
+```
 
 ### Checked Exceptions
 
@@ -21,7 +25,9 @@ Checked exceptions, also known as compile-time exceptions, are exceptions that m
 
 To handle a checked exception, you can use a `try - catch` block. Alternatively, if you prefer not to handle the exception immediately, you can declare it in the method signature using the `throws` keyword. This transfers the responsibility of handling the exception to the caller of the method.
 
-
+- `IOEException`
+- `FileNotFoundException`
+- `ClassNotFoundException`
 ### Unchecked Exceptions
 
 Unchecked exceptions, also known as runtime exceptions, are exceptions that do not need to be caught explicitly or declared using the `throws` keyword. They usually represent programming errors, such as invalid calculations or incorrect usage of APIs, that can be prevented by proper code design and testing. Some common examples of unchecked exceptions are…

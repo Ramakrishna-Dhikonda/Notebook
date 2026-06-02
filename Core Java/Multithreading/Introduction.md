@@ -13,7 +13,7 @@ Here's a breakdown of the different states and their characteristics:
 	- This is the initial state when a thread object is created using the `Thread` class constructor or by implementing the `Runnable` interface.
 	- The thread hasn't been scheduled to run yet and doesn't have any resources allocated to it.
 2. **Runnable State**
-	- In this state, the thread object is ready to run. It might be waiting for its turn to be scheduled by the thread scheduler in the operating system. The thread might also be waiting for resources to become available (e.g., waiting for a file to be unlocked).
+	- In this state, the thread object is ready to run. It might be waiting for its turn to be scheduled by the thread scheduler in the operating system. 
 	- The thread might also be paused in the Runnable state because it's waiting for resources to become available. This could involve waiting for an I/O operation to complete (like reading from a file) or waiting to acquire a lock on a shared resource to prevent data corruption.
 3. **Running State**
 	- This is the active state where the thread is currently executing its defined tasks.
@@ -116,7 +116,7 @@ class Counter {
 
 **Lock — Explicit, Manual Control (java.util.concurrent.locks)** 
 
-A Lock is a separate object you create manually. Gives you more control than synchronized — you decide exactly when to lock and unlock.
+A Lock is a separate object you create manually. Gives you more control than `synchronized` — you decide exactly when to lock and unlock.
 
 ```Java
 import java.util.concurrent.locks.Lock;

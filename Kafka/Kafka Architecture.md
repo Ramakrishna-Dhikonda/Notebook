@@ -15,6 +15,9 @@ Data in Kafka topics is deleted after one week by default (*also called the defa
 
 ## Partitions
 
+**Partition** is how Kafka physically stores and scales a topic. Each topic is split into N partitions, and each partition is an ordered, immutable sequence of records. When a producer sends a message, Kafka decides which partition to put it in — either via a key (*same key always goes to the same partition*), round-robin, or custom logic. This is important because partitions are the unit of parallelism: if your topic has 6 partitions, up to 6 consumers can read simultaneously. Within a single partition, order is guaranteed. Across partitions, it is not — so if order matters, you need to route those events to the same partition using a consistent key like `userId`.
+
+
 Kafka topics are broken down into partitions to support horizontal scaling, allowing multiple consumers to process data in parallel. They facilitate data distribution across Kafka brokers, allowing for horizontal scaling. Think of partitions as individual channels within a topic where messages are stored. Each partition can have multiple replicas distributed across different brokers, ensuring fault tolerance and data redundancy.
 
 ![700](Kafka_partitions.png)

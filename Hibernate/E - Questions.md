@@ -11,6 +11,7 @@ In practice, Lazy loading is preferred as the default because it optimizes perfo
 
 ## What is N+1 problem and how to solve it ?
 
+
 The N+1 problem happens when Hibernate executes **one query to fetch the main data, and then additional queries for each related record**, leading to a large number of database calls.
 
 For example, imagine you fetch a list of users. Hibernate runs **1 query** to get all users. Now, if each user has orders (with lazy loading), when you access `user.getOrders()` inside a loop, Hibernate will fire **1 query per user** to fetch orders. So if there are 10 users, you end up with **1 (users) + 10 (orders) = 11 queries**. This becomes a performance issue as data grows because the number of queries increases linearly.
@@ -207,13 +208,16 @@ In simple terms, dirty checking reduces boilerplate code by **automatically syn
 
 ## Cascading (`CascadeType.ALL`, etc.)
 
-**Cascade types in Hibernate define **how operations performed on a parent entity should be automatically applied to its related child entities**. Instead of manually saving or deleting child objects, you can configure cascading so that Hibernate handles it for you.
+**Cascade types in Hibernate define how operations performed on a parent entity should be automatically applied to its related child entities**. Instead of manually saving or deleting child objects, you can configure cascading so that Hibernate handles it for you.
 
 For example, if you have a `User` and it has a list of `Orders`, when you save the user, you may also want all orders to be saved automatically. That’s where cascading comes in.
 
-Hibernate provides different cascade types, each controlling a specific operation. `PERSIST` means when you save the parent, the child entities are also saved. `MERGE` ensures that when you update or merge the parent, the changes are also applied to the children. `REMOVE`means deleting the parent will also delete all related child entities. `REFRESH` reloads both parent and child from the database, and `DETACH`removes both from the session.
-
-There is also `ALL`, which is a combination of all cascade types, meaning every operation on the parent will be applied to the children.
+Hibernate provides different cascade types, each controlling a specific operation. 
+- `PERSIST` means when you save the parent, the child entities are also saved. 
+- `MERGE` ensures that when you update or merge the parent, the changes are also applied to the children. 
+- `REMOVE`means deleting the parent will also delete all related child entities. 
+- `REFRESH` reloads both parent and child from the database, and `DETACH`removes both from the session.
+-  `ALL` which is a combination of all cascade types, meaning every operation on the parent will be applied to the children.
 
 For example:
 
@@ -231,9 +235,9 @@ In simple terms, cascading helps you **avoid writing repetitive code for child 
 
 Optimistic and pessimistic locking are ways to **handle concurrent access to data**, so that multiple users don’t corrupt data when updating the same record.
 
-In **optimistic locking**, the idea is “conflicts are rare, so don’t lock anything upfront.” Instead, Hibernate allows multiple users to read and even modify the same data, but before updating, it checks whether the data was changed by someone else. This is usually done using a version field (like `@Version`). If the version has changed, Hibernate throws an exception, and you handle it (retry or show error). This approach improves performance because there are no locks, but you need to handle conflicts when they happen.
+In **optimistic locking**, the idea is ==“*conflicts are rare, so don’t lock anything upfront*”==. Instead, Hibernate allows multiple users to read and even modify the same data, but before updating, it checks whether the data was changed by someone else. This is usually done using a version field (like `@Version`). If the version has changed, Hibernate throws an exception, and you handle it (retry or show error). This approach improves performance because there are no locks, but you need to handle conflicts when they happen.
 
-In **pessimistic locking**, the idea is “conflicts might happen, so prevent them upfront.” Here, when a user reads data for update, Hibernate places a database lock on that row. Other users cannot modify (or sometimes even read) that data until the lock is released. This ensures data consistency but can reduce performance and cause blocking if many users are trying to access the same data.
+In **pessimistic locking**, the idea is ==“*conflicts might happen, so prevent them upfront*”==. Here, when a user reads data for update, Hibernate places a database lock on that row. Other users cannot modify (or sometimes even read) that data until the lock is released. This ensures data consistency but can reduce performance and cause blocking if many users are trying to access the same data.
 
 In simple terms, optimistic locking is **non-blocking and checks conflicts later**, while pessimistic locking is **blocking and prevents conflicts early**.
 

@@ -56,6 +56,17 @@ So, other languages like C/C++ use only ASCII characters, and to represent all A
 
 **Non-primitive data types**, are used to store data in the form of objects. Instead of storing actual values directly, they store **references (memory addresses)** to the data. Unlike primitive data types, non-primitive data types are **created using classes** and they **provide methods** to perform operations on the stored data. They can also hold multiple values, can be `null`, and their size is not fixed.
 
+
+### Easy Rule to Remember
+
+Think in terms of **what is stored** rather than only **where it is stored**:
+
+- Primitive variable → stores the actual value.
+- Reference variable → stores a reference to an object.
+- Objects themselves → always live in the heap.
+- Local variables (primitive or reference) → usually live in the stack frame.
+- Instance variables → live inside the object on the heap.
+- Static variables → live in the JVM's Method Area/Metaspace (shared across all objects).
 ## Wrapper Classes
 
 Wrapper classes are a set of classes in Java that provide a way to use primitive data types as objects. They **_wrap_** primitive types in an object so that they can be included in activities reserved for objects, like being added to collections, passed as parameters in methods that expect objects, and more. These wrapper classes provide methods and constructors to convert primitive data types into objects and to perform various operations on them, making them useful in situations where objects are needed instead of primitives, such as in collections or generic classes that require objects.
@@ -76,13 +87,16 @@ Wrapper classes are a set of classes in Java that provide a way to use primitive
 4. The`insert()`  method is used to insert characters, strings, or other objects at a specified position in the buffer.
 5. The `delete()`  method is used to remove characters from the buffer.
 6. The `reverse()`  method is used to reverse the order of the characters in the buffer.
+7. The `StringBuffer` class is synchronised.
  
 
 ## StringBuilder
 
 `StringBuilder`  in Java represents a mutable sequence of characters. Since the String Class in Java creates an immutable sequence of characters, the `StringBuilder`  class provides an alternative to String Class, as it creates a mutable sequence of characters.
 
-The function of `StringBuilder`  is very much similar to the `StringBuffer`  class, as both of them provide an alternative to String Class by making a mutable sequence of characters. However, the StringBuilder class differs from the StringBuffer class on the basis of synchronization. The StringBuilder class provides no guarantee of synchronization whereas the StringBuffer class does. Therefore this class is designed for use as a drop-in replacement for StringBuffer in places where the StringBuffer was being used by a single thread (as is generally the case). Where possible, it is recommended that this class be used in preference to StringBuffer as it will be faster under most implementations. Instances of StringBuilder are not safe for use by multiple threads. If such synchronization is required then it is recommended that StringBuffer be used. String Builder is not thread-safe and high in performance compared to String buffer.
+The function of `StringBuilder`  is very much similar to the `StringBuffer`  class, as both of them provide an alternative to String Class by making a mutable sequence of characters. However, the StringBuilder class differs from the StringBuffer class on the basis of synchronization. 
+
+The StringBuilder class provides no guarantee of synchronization whereas the StringBuffer class does. Therefore this class is designed for use as a drop-in replacement for StringBuffer in places where the StringBuffer was being used by a single thread (as is generally the case). Where possible, it is recommended that this class be used in preference to StringBuffer as it will be faster under most implementations. Instances of StringBuilder are not safe for use by multiple threads. If such synchronization is required then it is recommended that StringBuffer be used. String Builder is not thread-safe and high in performance compared to String buffer.
 
 ---
 

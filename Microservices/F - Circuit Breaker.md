@@ -1,3 +1,4 @@
+
 Circuit Breaker design pattern is a technique used in software development to handle service failures and improve the resilience of applications, particularly in architectures like Microservices. It acts like a physical circuit breaker, automatically stopping the flow of requests to a service that is experiencing frequent failures.
 
 Here’s how it works! The Circuit Breaker maintains three states **Closed State**, **Open State** and **Half Open State**.

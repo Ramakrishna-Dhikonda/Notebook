@@ -13,7 +13,7 @@ The `compareTo()` method follows a simple convention:
 
 Once implementing the Comparable interface, objects can be sorted using the `Arrays.sort()` or `Collections.sort()` methods, which internally use the `compareTo()` method to determine the order.
 
-Here’s an example implementation of the Comparable interface for a custom class called `Person`:\
+Here’s an example implementation of the Comparable interface for a custom class called `Person`:
 
 ```java ln:false title:"Person.java"
 @Getter
@@ -58,7 +58,7 @@ Bob: 30 years old
 
 
 ## Comparator
-	
+
 The Comparator interface provides an alternative way to sort objects. This interface allows you to create separate comparison logic without modifying the original class.
 
 The Comparator interface defines a single method called `compare()`, which takes two objects as input and returns an integer value indicating the comparison result. The `compare()` method follows the same convention as the `compareTo()` method:

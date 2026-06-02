@@ -1,6 +1,6 @@
 # Introduction
 
-**Rate limiting** is essential component in API Gateway that restricts how many requests a client can send to an API within a defined time frame. Its primary goal is to **protect backend services** from overload, abuse while ensuring fair usage across clients.
+**Rate limiting** is essential component in **API Gateway** that restricts how many requests a client can send to an API within a defined time frame. Its primary goal is to **protect backend services** from overload, and abuse while ensuring fair usage across clients.
 
 The API Gateway checks rate limits before forwarding requests to backend microservices. Each incoming request is evaluated against configured limits. If the request count exceeds the allowed threshold, the gateway rejects further requests with an HTTP **429 (Too Many Requests)** response, often including headers that indicate when the client can retry.
 

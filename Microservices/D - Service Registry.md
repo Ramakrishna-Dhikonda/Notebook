@@ -10,11 +10,13 @@ Hardcoding IPs and ports is not feasible in a dynamic microservices environment.
 
 
 ## What is Service Discovery?
+
 ==In a microservices architecture, each service is responsible for a specific business functionality. Since services must interact with each other to function as a complete system, they need a way to **dynamically discover** each other.== **Service Discovery** addresses this problem by maintaining a list of currently running service instances along with their network locations. It allows services to locate and communicate with each other without relying on hardcoded configurations.
 
 ## How Service Discovery Works
 
-So far, we’ve assumed that the Service Registry already knows the locations of each micro-service. But how do registration and de-registration actually happen? There are **two common registration strategies**:
+So far, we’ve assumed that the Service Registry already knows the locations of each micro-service. But how do **Registration** and **De-registration** actually happen? There are **two common registration strategies**:
+
 1. **Self-Registration**
 2. **Third-Party Registration**
 ### Self-Registration

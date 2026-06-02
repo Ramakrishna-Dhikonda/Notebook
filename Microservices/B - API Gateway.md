@@ -2,7 +2,7 @@
 
 An **API Gateway** acts as an middleman sitting between clients and backend services. Instead of clients sending a request directly to the backend services, the request will be sent to API Gateway and API Gateway takes the responsibility of routing the request to appropriate backend service based on the received request and returns the response. 
 
-The API gateway also provides additional functionalities, such as **Authentication**, **Authorization**, **Rate limiting**, **Caching**, and **Monitoring**. By centralizing these functions, the API gateway simplifies the development, management, and scalability of microservices-based applications.
+The API gateway also provides some additional functionalities, such as **Authentication**, **Authorization**, **Rate limiting**, **Caching**, and **Monitoring**.
 
 ## How it works internally
 
@@ -10,7 +10,9 @@ When a client sends a request — the request first reaches the API Gateway inst
 
 **Authentication** in an API Gateway is the process of verifying **who the client is**. When a client sends a request, it usually includes credentials such as an **JWT token**, **OAuth2 access token**, or **Basic credentials** in the request headers. The API Gateway intercepts the request and validates these credentials. If the credentials are invalid or missing, the gateway immediately rejects the request with an HTTP **401 (Unauthorized)** response, and the request never reaches the backend service.
 
-Once the user is authenticated, the request should proceed to authorization. **Authorization** determines **what the authenticated client is allowed to do**. After successful authentication, the API Gateway checks the client’s permissions, roles (such as `ROLE_ADMIN`, `ROLE_USER`). Based on predefined rules, the gateway decides whether the client can access a specific API, HTTP method, or route. If the client does not have sufficient privileges, the gateway blocks the request and returns an HTTP **403 (Forbidden)** response. 
+Once the user is authenticated, the request should proceed to **Authorization**. 
+
+**Authorization** determines **what the authenticated client is allowed to do**. After successful authentication, the API Gateway checks the client’s permissions, roles (such as `ROLE_ADMIN`, `ROLE_USER`). Based on predefined rules, the gateway decides whether the client can access a specific API, HTTP method, or route. If the client does not have sufficient privileges, the gateway blocks the request and returns an HTTP **403 (Forbidden)** response. 
 
 
 After successful authorization the gateway determines appropriate backend service to which the request should be routed. If multiple instances of the service are running, the gateway applies **load balancing** to select one instance.

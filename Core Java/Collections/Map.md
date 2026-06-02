@@ -42,7 +42,7 @@ Because the list is constructed sequentially during insertion, following these l
 
 # ConcurrentHashMap
 
-As we have seen above the HashMap is used for storing data in the form of key-value pairs. If we use this HashMap to store the data that may be accessed by multiple threads we will end up with `ConcurrentModificationException`.  You may think that we can still use HashMap by synchronizing it externally using `Collections.synchronizedMap(new HashMap<>())` But it's like putting the data in a house and allowing only one thread at a time to access. One-In & One-Out. 
+If we use this HashMap to store the data that may be accessed by multiple threads we will end up with `ConcurrentModificationException`.  You may think that we can still use HashMap by synchronizing it externally using `Collections.synchronizedMap(new HashMap<>())` But it's like putting the data in a house and allowing only one thread at a time to access. One-In & One-Out. 
 
 To overcome this issue `ConcurrentHashMap` was introduced. Concurrent HashMap works in such a way that instead of locking complete house, let's restrict access at room level. So multiple rooms can be accessed at a time by multiple threads without disturbing each other. 
 

@@ -16,7 +16,7 @@ Auto-configuration in Spring Boot is a process through which Spring Boot automat
 
 ### 1.1. Internal Working of Autoconfiguration
 
-Behind the scene Spring boot application leverages the **Spring factories loader mechanism** to locate and load configurations. Here's a breakdown of the internal workings of Spring Boot auto-configuration:
+Behind the scene Spring boot application leverages the **Spring factories loader mechanism** to locate and load configurations. 
 
 The `@EnableAutoConfiguration` annotation, typically placed on top of main class of your application, and is the entry point for auto-configuration. It tells Spring Boot to scan the classpath for auto-configuration classes located in `META-INF/spring.factories` files within your project's dependencies.
 

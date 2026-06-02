@@ -5,7 +5,11 @@ The Java memory model divides runtime memory into two primary regions — the **
 
 **Stack**
 
-Every thread gets its own stack. When a method is called, a new *frame* is pushed onto it containing local variables, primitive values (`int`, `boolean`, `double`, etc.), and *references* to objects (not the objects themselves). When the method returns, the frame is popped and that memory is instantly reclaimed — no garbage collector needed. This makes the stack very fast but also strictly size-limited (breach it → `StackOverflowError`).
+Every thread gets its own stack. 
+
+When a method is called, a new *frame* is pushed onto it containing local variables, primitive values (`int`, `boolean`, `double`, etc.), and *references* to objects (not the objects themselves). 
+
+When the method returns, the frame is popped and that memory is instantly reclaimed — no garbage collector needed. This makes the stack very fast but also strictly size-limited (breach it → `StackOverflowError`).
 
 **Heap**
 

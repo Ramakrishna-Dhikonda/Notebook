@@ -1,7 +1,6 @@
 # List Interface
 
 List is an interface that represents an ordered Collection of elements which may contain duplicates. It extends the `Collection` interface. Java provides several List implementations each with it's own strength and weakness. They are `ArrayList` , `LinkedList` , `Vectors`  and `Stack`.
-
 ## ArrayList 
 
 ArrayList is a resizable array implementation of List interface. It implements all the optional methods of List interface and provide some additional methods to access or manipulate the elements.
