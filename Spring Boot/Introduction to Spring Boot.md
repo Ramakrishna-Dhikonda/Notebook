@@ -14,7 +14,7 @@ Auto-configuration in Spring Boot is a process through which Spring Boot automat
 
 *Imagine you add the `spring-boot-starter-web` dependency to your project. This dependency includes various libraries like Spring MVC, Tomcat, and Jackson. Spring Boot automatically configures a web application context, sets up a Tomcat server, and configures Jackson for JSON serialization - all without you writing a single line of configuration code.*
 
-### 1.1. Internal Working of Autoconfiguration
+### 1.1. Internal Working of AutoConfiguration
 
 Behind the scene Spring boot application leverages the **Spring factories loader mechanism** to locate and load configurations. 
 

@@ -2,6 +2,8 @@
 Before diving into Docker, let’s first understand containers. Imagine that you’re working on a project, and your application works perfectly on your laptop. But when you try to run the same application on a different machine, it fails. This is often due to differences in environments: different operating systems, installed software versions, or configurations...
 
 **Containers** solve this problem by packaging an application and all its dependencies like libraries, frameworks, and configuration files into a single, standardized unit. This ensures that the application runs the same no matter where it's deployed, whether on your laptop, a server, or in the cloud.
+
+![[Pasted image 20260611200621.png]]
 ## Virtual Machines
 
 A virtual machine (VM) is another way of creating an isolated environment. 
@@ -40,10 +42,20 @@ Another issue is **slow startup time**. Starting a VM is similar to booting a ph
 
 These limitations led to the rise of containers and Docker. Instead of virtualizing the entire hardware stack and running a full operating system per application, containers share the host operating system's kernel, making them much lighter, faster, and more resource-efficient. This is one of the primary reasons Docker became so popular.
 ## Containers
-A **container** is a lightweight, isolated environment that packages an application together with everything it needs to run, such as its code, runtime, libraries, dependencies, and configuration files.
 
-To understand why containers exist, think about the problems with Virtual Machines. In a VM, every application runs inside its own operating system. This means if you have 10 applications, you might also have 10 operating systems consuming CPU, memory, and storage. Most of those resources are spent running operating systems rather than the applications themselves.
+A **container** is a lightweight, isolated environment that contains everything an application needs to run. This includes the application's code, runtime, libraries, dependencies, and configuration files.
 
-Containers take a different approach. Instead of virtualizing the hardware like a hypervisor does, containers **virtualize at the operating system level**. Multiple containers share the same host operating system kernel, but each container remains isolated from the others.
+To understand why containers exist, first think about the problem with Virtual Machines (VMs). In a VM setup, every application runs inside its own operating system. So if you have 10 applications, you may end up running 10 separate operating systems. Each operating system consumes CPU, memory, and disk space, even when the application itself doesn't need much. A large portion of the machine's resources is spent keeping those operating systems running.
+
+Containers solve this problem differently. Instead of creating a complete virtual computer with its own operating system, containers use the host machine's operating system. Multiple containers share the same OS kernel, but each container behaves as if it has its own isolated environment.
+
+Because containers share the host OS kernel:
+
+- They start much faster than VMs.
+- They use less memory and storage.
+- You can run many more containers on the same machine.
+- Applications behave consistently because all their dependencies are packaged together.
+
+Even though containers share the same operating system kernel, they are isolated from each other. A process running inside one container normally cannot see or interfere with processes, files, or network settings inside another container. This isolation makes containers feel like small independent machines while remaining much more efficient than Virtual Machines.
 
 ![[Pasted image 20260601105756.png]]

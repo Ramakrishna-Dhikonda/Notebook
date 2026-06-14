@@ -1,10 +1,8 @@
 When people hear "Docker", they often think it's a single application. In reality, Docker is made up of several components that work together to build, manage, and run containers.
 
-Docker uses a client-server architecture. The **Docker client** talks to the **Docker daemon**, which does the heavy lifting of building, running, and distributing your Docker containers. The Docker client and daemon can run on the same system, or you can connect a Docker client to a remote Docker daemon. 
+Docker uses a client-server architecture. The **Docker client** talks to the **Docker daemon**, which does the heavy lifting of building, running, and distributing your Docker containers. The Docker client and daemon communicate using a REST API, over UNIX sockets or a network interface.
 
-The Docker client and daemon communicate using a REST API, over UNIX sockets or a network interface.
-
----
+The Docker client and daemon can run on the same system, or you can connect a Docker client to a remote Docker daemon. 
 
 **The Core Components**
 
@@ -13,18 +11,32 @@ The Docker client and daemon communicate using a REST API, over UNIX sockets or 
 - Docker Registry
 ### Docker Client
 
-The Docker Client itself does not create containers, build images, or download anything. Its only job is to **take your command and send it to the Docker Daemon**, which does the actual work.
 
-Think of it like sending a message on WhatsApp. You type and send the message using the app, but the app doesn't deliver the message directly. It sends it to WhatsApp's servers, which handle the delivery. Similarly, the Docker Client sends your requests to the Docker Daemon.
+The **Docker Client** is the command-line tool that allows you to interact with Docker. It doesn't perform tasks like building images or creating containers itself. Instead, it takes the commands you enter and sends them to the **Docker Daemon**, which does the actual work.
 
-The Docker client (`docker`) is the primary way that many Docker users interact with Docker. When you use commands such as `docker run`, the client sends these commands to `dockerd`, which carries them out. The `docker` command uses the Docker API. The Docker client can communicate with more than one daemon.
+Internally Docker Client communicates with `dockerd` using a **REST API**. When you run a command such as ```docker ps``` the Docker Client converts that command into an HTTP request and sends it to the Docker Daemon's REST API. 
 
-> Docker Client is the command-line tool that you use to interact with Docker. It takes your commands and forwards them to the Docker Daemon, which performs the actual work.
+The difference is that, by default, the HTTP request is not sent over a normal network connection like `http://localhost:8080`. Instead, it is usually sent through a **Unix socket** (`/var/run/docker.sock`) on Linux/macOS.
+
+For example, the command ```docker ps``` is roughly equivalent to an HTTP request like:
+
+```
+GET /containers/json HTTP/1.1
+```
+
+sent to the Docker Daemon. You can even call the Docker REST API directly without using the Docker Client:
+
+```
+curl --unix-socket /var/run/docker.sock \http://localhost/containers/json
+```
+
+The response will be JSON containing the list of containers.
+
+The Docker client (`docker`) is the primary way that many Docker users interact with Docker. When you use commands such as `docker run`, the client sends these commands to `dockerd`, which carries them out. 
 
 ### Docker Daemon
-The **Docker Daemon** (`dockerd`) is the main background service that does all the actual Docker work.
 
-While the Docker Client is the tool you use to type commands, the Docker Daemon is the component that receives those commands and executes them.
+The **Docker Daemon** (`dockerd`) is the main background service that does all the actual Docker work. While the Docker Client is the tool you use to type commands, the Docker Daemon is the component that receives those commands and executes them.
 
 For example, when you run:
 
@@ -122,7 +134,7 @@ Layer 4: app.jar
 Layer 5: Startup Command
 ```
 
-All these layers stacked together form the final Docker Image.
+All these layers stacked together to form the final Docker Image.
 
 Layers provide one of Docker's biggest performance advantages. Imagine you modify only your Spring Boot code and rebuild the image. Docker compares the layers and notices that the Ubuntu and OpenJDK layers haven't changed. Only the layer containing the updated JAR file needs to be recreated.
 
@@ -149,8 +161,6 @@ This immutability is one of the reasons Docker provides consistency across envir
 ### Containers
 
 Now that you understand Docker Images, learning **Containers** becomes very easy because a container is simply a **running instance of an image**.
-
-A Docker Image is just a package stored on disk. Nothing is executing. The moment Docker creates a container from that image, processes start running and the application becomes alive.
 
 A Docker Container is a running instance of a Docker Image. It’s lightweight and isolated from other containers, yet it shares the kernel of the host operating system. Each container has its own file system, memory, CPU allocation, and network settings, which makes it portable and reproducible.
 

@@ -20,7 +20,6 @@ Lambda expressions reduce the need for writing lot of boilerplate code that was 
 - If the method body contains **only a single statement**, curly braces `{}` and the `return` keyword are not required
 
 This makes the code **more readable, expressive, and concise**, while still maintaining strong type safety provided by Java.
- 
 ### Let's get deeper
 
 To get a deeper and better understanding, you need to understand the problem they are trying to solve and how they have evolved with the Java language. ***The core idea behind the introduction of lambda expressions(lambdas) is to allow developers to write cleaner, shorter more readable, and reusable code***.
